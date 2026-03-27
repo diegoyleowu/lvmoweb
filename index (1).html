@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>义乌市律墨贸易商行 | 进出口贸易 | Yiwu Lvmo Trading Co., Ltd</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #1a365d;
+            --secondary: #2c5282;
+            --accent: #c9a227;
+            --light: #f7fafc;
+            --dark: #1a202c;
+            --text: #4a5568;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: #fff;
+        }
+
+        /* 顶部导航 */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.2rem;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color: var(--accent); }
+
+        /* 语言切换 */
+        .lang-switch {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .lang-btn {
+            padding: 0.3rem 0.8rem;
+            border: 1px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .lang-btn.active, .lang-btn:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* Hero区域 */
+        .hero {
+            margin-top: 70px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: #fff;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content { max-width: 800px; margin: 0 auto; }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .hero p { font-size: 1.3rem; opacity: 0.9; margin-bottom: 2rem; }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(201, 162, 39, 0.4);
+        }
+
+        /* 产品分类 */
+        .products { padding: 5rem 2rem; background: var(--light); }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p { color: var(--text); }
+
+        .product-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover { transform: translateY(-5px); }
+
+        .product-img {
+            height: 200px;
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .product-info { padding: 1.5rem; }
+        .product-info h3 { color: var(--primary); margin-bottom: 0.5rem; }
+
+        /* 关于我们 */
+        .about { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+
+        .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+
+        .about-text h2 { font-size: 2rem; color: var(--primary); margin-bottom: 1rem; }
+        .about-text p { margin-bottom: 1rem; line-height: 1.8; }
+
+        .about-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 8px;
+        }
+
+        .stat-number { font-size: 2rem; font-weight: bold; color: var(--accent); }
+        .stat-label { font-size: 0.9rem; color: var(--text); }
+
+        .about-image {
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 6rem;
+        }
+
+        /* 优势 */
+        .advantages { padding: 5rem 2rem; background: var(--primary); color: #fff; }
+        .advantages .section-title h2, .advantages .section-title p { color: #fff; }
+
+        .advantage-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .advantage-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+        }
+
+        .advantage-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .advantage-item h3 { margin-bottom: 0.5rem; }
+        .advantage-item p { opacity: 0.8; font-size: 0.9rem; }
+
+        /* 联系 */
+        .contact { padding: 5rem 2rem; background: var(--light); }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .contact-info { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-top: 2rem; }
+
+        .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-text h4 { color: var(--primary); margin-bottom: 0.3rem; }
+
+        /* 页脚 */
+        footer { background: var(--dark); color: #fff; padding: 3rem 2rem; text-align: center; }
+        footer p { opacity: 0.7; font-size: 0.9rem; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .about-content { grid-template-columns: 1fr; }
+            .about-image { height: 250px; }
+            .contact-info { grid-template-columns: 1fr; }
+            nav ul { display: none; }
+        }
+
+        [data-lang="en"], [data-lang="es"] { display: none; }
+    </style>
+</head>
+<body>
+    <!-- 导航 -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">L</div>
+                <span data-lang="zh">义乌市律墨贸易商行</span>
+                <span data-lang="en">Yiwu Lvmo Trading Co., Ltd</span>
+                <span data-lang="es">Yiwu Lvmo Trading Co., Ltd</span>
+            </div>
+            <div class="nav-right">
+                <nav>
+                    <ul>
+                        <li><a href="#home" data-lang="zh">首页</a><a href="#home" data-lang="en">Home</a><a href="#home" data-lang="es">Inicio</a></li>
+                        <li><a href="#products" data-lang="zh">产品中心</a><a href="#products" data-lang="en">Products</a><a href="#products" data-lang="es">Productos</a></li>
+                        <li><a href="#about" data-lang="zh">关于我们</a><a href="#about" data-lang="en">About Us</a><a href="#about" data-lang="es">Sobre Nosotros</a></li>
+                        <li><a href="#advantages" data-lang="zh">优势</a><a href="#advantages" data-lang="en">Advantages</a><a href="#advantages" data-lang="es">Ventajas</a></li>
+                        <li><a href="#contact" data-lang="zh">联系我们</a><a href="#contact" data-lang="en">Contact</a><a href="#contact" data-lang="es">Contacto</a></li>
+                    </ul>
+                </nav>
+                <div class="lang-switch">
+                    <button class="lang-btn active" onclick="setLang('zh')">中文</button>
+                    <button class="lang-btn" onclick="setLang('en')">EN</button>
+                    <button class="lang-btn" onclick="setLang('es')">ES</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 data-lang="zh">义乌市律墨贸易商行</h1>
+            <h1 data-lang="en">Yiwu Lvmo Trading Co., Ltd</h1>
+            <h1 data-lang="es">Yiwu Lvmo Trading Co., Ltd</h1>
+            
+            <p data-lang="zh">专业从事服装、电子产品、印刷包装产品的进出口贸易</p>
+            <p data-lang="en">Specializing in import and export of garments, electronics and printing & packaging products</p>
+            <p data-lang="es">Nos especializamos en importación y exportación de ropa, productos electrónicos y productos de impresión y empaquetado</p>
+            
+            <p data-lang="zh">连接全球市场，创造共赢价值</p>
+            <p data-lang="en">Connecting Global Markets, Creating Mutual Value</p>
+            <p data-lang="es">Conectando Mercados Globales, Creando Valor Mutuo</p>
+            
+            <a href="#contact" class="hero-btn">
+                <span data-lang="zh">联系我们</span>
+                <span data-lang="en">Contact Us</span>
+                <span data-lang="es">Contáctenos</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- 产品 -->
+    <section class="products" id="products">
+        <div class="section-title">
+            <h2 data-lang="zh">产品中心</h2>
+            <h2 data-lang="en">Products</h2>
+            <h2 data-lang="es">Productos</h2>
+            
+            <p data-lang="zh">优质产品，畅销全球</p>
+            <p data-lang="en">Quality Products, Sold Worldwide</p>
+            <p data-lang="es">Productos de Calidad, Vendidos en Todo el Mundo</p>
+        </div>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-img">👔</div>
+                <div class="product-info">
+                    <h3 data-lang="zh">服装产品</h3>
+                    <h3 data-lang="en">Garments</h3>
+                    <h3 data-lang="es">Ropa</h3>
+                    
+                    <p data-lang="zh">各类服装成衣、面料、辅料出口，款式多样，品质优良</p>
+                    <p data-lang="en">Export of garments, fabrics and accessories with various styles and excellent quality</p>
+                    <p data-lang="es">Exportación de prendas, telas y accesorios con diversos estilos y excelente calidad</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img">📱</div>
+                <div class="product-info">
+                    <h3 data-lang="zh">电子产品</h3>
+                    <h3 data-lang="en">Electronics</h3>
+                    <h3 data-lang="es">Electrónicos</h3>
+                    
+                    <p data-lang="zh">智能设备、电子元件、数码产品进出口，源头供应链</p>
+                    <p data-lang="en">Import and export of smart devices, electronic components and digital products</p>
+                    <p data-lang="es">Importación y exportación de dispositivos inteligentes, componentes electrónicos y productos digitales</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img">📦</div>
+                <div class="product-info">
+                    <h3 data-lang="zh">印刷包装</h3>
+                    <h3 data-lang="en">Printing & Packaging</h3>
+                    <h3 data-lang="es">Impresión y Empaquetado</h3>
+                    
+                    <p data-lang="zh">包装盒、标签印刷、包装材料定制一站式服务</p>
+                    <p data-lang="en">One-stop service for packaging boxes, label printing and custom packaging materials</p>
+                    <p data-lang="es">Servicio integral para cajas de empaque, impresión de etiquetas y materiales de empaque personalizados</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <div class="about-text">
+                <h2 data-lang="zh">关于律墨</h2>
+                <h2 data-lang="en">About Lvmo</h2>
+                <h2 data-lang="es">Sobre Lvmo</h2>
+                
+                <p data-lang="zh">义乌市律墨贸易商行坐落于世界小商品之都——义乌，是一家专业从事进出口贸易的企业。</p>
+                <p data-lang="en">Located in Yiwu, the world capital of small commodities, Yiwu Lvmo Trading Co., Ltd is a professional import and export trading company.</p>
+                <p data-lang="es">Ubicada en Yiwu, la capital mundial de los pequeños productos básicos, Yiwu Lvmo Trading Co., Ltd es una empresa profesional de comercio de importación y exportación.</p>
+                
+                <p data-lang="zh">我们专注于服装、电子产品、印刷包装产品三大领域，依托义乌强大的供应链优势，为全球客户提供优质的产品和高效的服务。</p>
+                <p data-lang="en">We specialize in garments, electronics and printing & packaging products. Leveraging Yiwu's strong supply chain advantages, we provide high-quality products and efficient services to global customers.</p>
+                <p data-lang="es">Nos especializamos en ropa, productos electrónicos e impresión y empaquetado. Aprovechando las fuertes ventajas de la cadena de suministro de Yiwu, proporcionamos productos de alta calidad y servicios eficientes a clientes globales.</p>
+                
+                <p data-lang="zh">公司秉承"诚信为本、客户至上"的经营理念，致力于帮助中国制造走向世界，助力全球贸易合作。</p>
+                <p data-lang="en">Adhering to the business philosophy of "Integrity First, Customer Priority", we are committed to helping Chinese manufacturing go global and promoting global trade cooperation.</p>
+                <p data-lang="es">Adhiriéndose a la filosofía empresarial de "Integridad Primero, Cliente Primero", estamos comprometidos a ayudar a la manufactura china a globalizarse y promover la cooperación comercial global.</p>
+                
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label" data-lang="zh">年行业经验</div>
+                        <div class="stat-label" data-lang="en">Years Experience</div>
+                        <div class="stat-label" data-lang="es">Años de Experiencia</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label" data-lang="zh">合作国家</div>
+                        <div class="stat-label" data-lang="en">Countries</div>
+                        <div class="stat-label" data-lang="es">Países</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1000+</div>
+                        <div class="stat-label" data-lang="zh">服务客户</div>
+                        <div class="stat-label" data-lang="en">Clients Served</div>
+                        <div class="stat-label" data-lang="es">Clientes</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">🏢</div>
+        </div>
+    </section>
+
+    <!-- 优势 -->
+    <section class="advantages" id="advantages">
+        <div class="section-title">
+            <h2 data-lang="zh">我们的优势</h2>
+            <h2 data-lang="en">Our Advantages</h2>
+            <h2 data-lang="es">Nuestras Ventajas</h2>
+            
+            <p data-lang="zh">为什么选择我们</p>
+            <p data-lang="en">Why Choose Us</p>
+            <p data-lang="es">Por Qué Elegirnos</p>
+        </div>
+        <div class="advantage-grid">
+            <div class="advantage-item">
+                <div class="advantage-icon">💼</div>
+                <h3 data-lang="zh">源头采购</h3>
+                <h3 data-lang="en">Source Procurement</h3>
+                <h3 data-lang="es">Compra Directa</h3>
+                
+                <p data-lang="zh">依托义乌小商品市场，第一手货源，价格优势明显</p>
+                <p data-lang="en">Based on Yiwu commodity market, first-hand source, obvious price advantage</p>
+                <p data-lang="es">Basado en el mercado de productos de Yiwu, fuente de primera mano, ventaja de precio obvia</p>
+            </div>
+            <div class="advantage-item">
+                <div class="advantage-icon">🚢</div>
+                <h3 data-lang="zh">物流完善</h3>
+                <h3 data-lang="en">Complete Logistics</h3>
+                <h3 data-lang="es">Logística Completa</h3>
+                
+                <p data-lang="zh">整合优质物流资源，提供海运、空运多式联运</p>
+                <p data-lang="en">Integrating quality logistics resources, providing sea and air multimodal transport</p>
+                <p data-lang="es">Integrando recursos logísticos de calidad, proporcionando transporte multimodal marítimo y aéreo</p>
+            </div>
+            <div class="advantage-item">
+                <div class="advantage-icon">📋</div>
+                <h3 data-lang="zh">清关高效</h3>
+                <h3 data-lang="en">Efficient Customs</h3>
+                <h3 data-lang="es">Aduanas Eficientes</h3>
+                
+                <p data-lang="zh">专业报关团队，熟悉各国海关政策，清关顺畅</p>
+                <p data-lang="en">Professional customs team, familiar with customs policies of various countries</p>
+                <p data-lang="es">Equipo profesional de aduanas, familiarizado con las políticas aduaneras de varios países</p>
+            </div>
+            <div class="advantage-item">
+                <div class="advantage-icon">🤝</div>
+                <h3 data-lang="zh">服务贴心</h3>
+                <h3 data-lang="en">Quality Service</h3>
+                <h3 data-lang="es">Servicio de Calidad</h3>
+                
+                <p data-lang="zh">一对一专属客服，全程跟踪服务，售后有保障</p>
+                <p data-lang="en">One-on-one dedicated customer service, full tracking service, guaranteed after-sales</p>
+                <p data-lang="es">Servicio dedicado uno a uno, servicio de seguimiento completo, posventa garantizada</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系 -->
+    <section class="contact" id="contact">
+        <div class="section-title">
+            <h2 data-lang="zh">联系我们</h2>
+            <h2 data-lang="en">Contact Us</h2>
+            <h2 data-lang="es">Contáctenos</h2>
+            
+            <p data-lang="zh">期待与您的合作</p>
+            <p data-lang="en">Looking Forward to Your Cooperation</p>
+            <p data-lang="es">Esperando Su Cooperación</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact- text">
+                        <h4 data-lang="zh">公司地址</h4>
+                        <h4 data-lang="en">Address</h4>
+                        <h4 data-lang="es">Dirección</h4>
+                        
+                        <p data-lang="zh">浙江省义乌市</p>
+                        <p data-lang="en">Yiwu, Zhejiang Province, China</p>
+                        <p data-lang="es">Yiwu, Provincia de Zhejiang, China</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-text">
+                        <h4>Email</h4>
+                        <p>diego@dimsltd.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-text">
+                        <h4 data-lang="zh">电话</h4>
+                        <h4 data-lang="en">Phone</h4>
+                        <h4 data-lang="es">Teléfono</h4>
+                        
+                        <p>+86 18658375380</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🌐</div>
+                    <div class="contact-text">
+                        <h4>Website</h4>
+                        <p>www.dimsltd.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>© 2026 <span data-lang="zh">义乌市律墨贸易商行</span><span data-lang="en">Yiwu Lvmo Trading Co., Ltd</span><span data-lang="es">Yiwu Lvmo Trading Co., Ltd</span> <span data-lang="zh">版权所有</span><span data-lang="en">All Rights Reserved</span><span data-lang="es">Todos los Derechos Reservados</span></p>
+    </footer>
+
+    <script>
+        function setLang(lang) {
+            document.querySelectorAll('[data-lang]').forEach(el => {
+                el.style.display = el.dataset.lang === lang ? 'block' : 'none';
+            });
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent.toLowerCase().includes(lang === 'zh' ? '中文' : lang));
+            });
+            document.documentElement.lang = lang;
+        }
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
